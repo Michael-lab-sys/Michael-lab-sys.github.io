@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Michael John C. Pacis - Computer Engineering Student at Pangasinan State University Urdaneta Campus">
+    <title>Michael John C. Pacis | Computer Engineering Student</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --bg-elevated: #121212;
+            --bg-card: #1a1a1a;
+            --border: #2a2a2a;
+            --text: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent: #ffffff;
+            --accent-hover: #cccccc;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 100px 0 80px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        header .title {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        header .school {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            color: var(--text-muted);
+            font-weight: 300;
+            opacity: 0.8;
+        }
+
+        nav {
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 16px 0;
+            gap: 8px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 16px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+            border-radius: 6px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+            background: var(--bg-card);
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        section h2 {
+            font-size: clamp(1.75rem, 4vw, 2.25rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 48px;
+            text-align: center;
+            color: var(--text);
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 2px;
+            background: var(--accent);
+            margin: 16px auto 0;
+            opacity: 0.4;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .profile-img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .education-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .education-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .education-card .degree {
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+
+        .education-card .location {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .education-card .graduation {
+            margin-top: 16px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 28px;
+            border-radius: 12px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .skill-category:hover {
+            border-color: #333;
+            transform: translateY(-2px);
+        }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.6;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+        }
+
+        .project-card:hover {
+            border-color: #333;
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-image {
+            height: 160px;
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-info {
+            padding: 24px;
+        }
+
+        .project-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tech-tag {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .contact-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 32px 24px;
+            border-radius: 12px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .contact-item:hover {
+            border-color: #333;
+            transform: translateY(-2px);
+        }
+
+        .contact-item .icon {
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+            opacity: 0.6;
+        }
+
+        .contact-item h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.5;
+        }
+
+        .contact-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+
+        footer p:last-child {
+            margin-top: 10px;
+            opacity: 0.6;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .about-content { 
+                grid-template-columns: 1fr; 
+                text-align: center; 
+                gap: 32px;
+            }
+            .profile-img { 
+                width: 200px; 
+                height: 200px; 
+                font-size: 3.5rem;
+                margin: 0 auto;
+            }
+            nav ul { flex-wrap: wrap; gap: 4px; }
+            section { padding: 60px 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Michael John C. Pacis</h1>
+            <p class="title">Computer Engineering Student</p>
+            <p class="school">Pangasinan State University - Urdaneta Campus</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="container">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="profile-img">MJP</div>
+                <div class="about-text">
+                    <p>Hello! I'm Michael John C. Pacis, a passionate Computer Engineering student at Pangasinan State University - Urdaneta Campus. I have a strong interest in embedded systems, software development, and hardware-software integration.</p>
+                    <p>Throughout my academic journey, I've developed a solid foundation in programming, circuit design, and system architecture. I enjoy building projects that bridge the gap between hardware and software, and I'm always eager to learn new technologies and apply them to solve real-world problems.</p>
+                    <p>When I'm not coding or working on circuits, you'll find me exploring new tech trends, participating in hackathons, or collaborating with fellow engineers on innovative projects.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="education-card">
+                <h3>Pangasinan State University</h3>
+                <p class="degree">Bachelor of Science in Computer Engineering</p>
+                <p class="location">Urdaneta Campus, Pangasinan, Philippines</p>
+                <p class="graduation">Expected Graduation: 2027</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C/C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Bash/Shell</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Web Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Networking</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">TCP/IP</span>
+                        <span class="skill-tag">Routing & Switching</span>
+                        <span class="skill-tag">VLAN</span>
+                        <span class="skill-tag">VPN</span>
+                        <span class="skill-tag">Firewall Config</span>
+                        <span class="skill-tag">Network Monitoring</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>System Administration</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Linux (Ubuntu/CentOS)</span>
+                        <span class="skill-tag">Windows Server</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Shell Scripting</span>
+                        <span class="skill-tag">Backup & Recovery</span>
+                        <span class="skill-tag">User Management</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">🏠</div>
+                    <div class="project-info">
+                        <h3>Apartment System</h3>
+                        <p>A comprehensive apartment management system for handling tenant records, rental payments, maintenance requests, and unit availability tracking.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">📦</div>
+                    <div class="project-info">
+                        <h3>Anonas Center Inventory System</h3>
+                        <p>Inventory management system for Anonas Center featuring stock tracking, supplier management, purchase orders, and real-time inventory reports.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Django</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                            <span class="tech-tag">REST API</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">🤖</div>
+                    <div class="project-info">
+                        <h3>AI Assisted Network Management & Automation System</h3>
+                        <p>Intelligent network monitoring and automation platform leveraging AI for anomaly detection, predictive maintenance, and automated configuration management.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">TensorFlow</span>
+                            <span class="tech-tag">Ansible</span>
+                            <span class="tech-tag">SNMP</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="icon">✉</div>
+                    <h3>Email</h3>
+                    <p><a href="pacismichael52@email.com">pacismichael52@email.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">☎</div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:+639XXXXXXXXX">+63 994 159 4825</a></p>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">in</div>
+                    <h3>LinkedIn</h3>
+                    <p><a href="https://linkedin.com/in/michaeljohnpacis" target="_blank">linkedin.com/in/michaeljohnpacis</a></p>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">⌘</div>
+                    <h3>GitHub</h3>
+                    <p><a href="https://github.com/michaeljohnpacis" target="_blank">github.com/michaeljohnpacis</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2027 Michael John C. Pacis. All rights reserved.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Computer Engineering Student | Pangasinan State University - Urdaneta Campus</p>
+        </div>
+    </footer>
+</body>
+</html>
